@@ -1,0 +1,21 @@
+{
+  "name":"career-lab",
+  "services":{
+    "web":{
+      "image":"nginx:stable-alpine",
+      "ports":["127.0.0.1:8080:80"],
+      "volumes":["./site:/usr/share/nginx/html:ro"],
+      "mem_limit":"96m",
+      "healthcheck":{"test":["CMD","wget","-qO-","http://127.0.0.1/"],"interval":"10s","timeout":"3s","retries":3},
+      "logging":{"options":{"max-size":"5m","max-file":"2"}}
+    },
+    "monitor":{
+      "image":"louislam/uptime-kuma:2","environment":{"UPTIME_KUMA_DB_TYPE":"sqlite"},
+      "ports":["127.0.0.1:3001:3001"],
+      "volumes":["monitor-data:/app/data"],
+      "mem_limit":"512m",
+      "logging":{"options":{"max-size":"5m","max-file":"2"}}
+    }
+  },
+  "volumes":{"monitor-data":{}}
+}
