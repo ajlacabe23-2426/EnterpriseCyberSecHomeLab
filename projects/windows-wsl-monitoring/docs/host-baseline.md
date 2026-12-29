@@ -83,3 +83,8 @@ Observed from the user's terminal screenshot after running the inventory command
 - Docker daemon accessibility, running containers, compose project health and exercise files: **NOT_RUN**.
 
 These are point-in-time values from the user's screenshot, not measurements taken by the agent. No service was started, stopped or modified for this inventory. Next check Docker daemon access with `docker ps`; then locate and inspect the existing monitoring exercise before starting anything.
+
+
+## Docker socket access check
+
+The user ran `docker ps` in Ubuntu and received **permission denied** while connecting to `unix:///var/run/docker.sock`. This confirms the client found the socket path but does not prove the Docker daemon is healthy or that any containers exist. User-level access and daemon response via `sudo` remain NOT_RUN. Next diagnostic: `sudo docker ps`. Do not change socket permissions or add the user to the docker group as part of this diagnosis.
