@@ -1,0 +1,17 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lab 01 | Service monitoring</title>
+<style>
+body{background:#0c1924;color:#eaf3fa;font:18px/1.6 system-ui;margin:10vh auto;padding:0 6%;max-width:800px}
+header,small{font: bold 14px monospace;color:#68dfc1;letter-spacing:2px}
+h1{font-size:clamp(36px,7vw,64px);line-height:1.08;letter-spacing:-2px}
+section{border-top:1px solid #345063;margin-top:40px;padding-top:24px}
+code{color:#94d3ff}a{display:inline-block;background:#68dfc1;color:#09252c;font-weight:bold;padding:12px 22px;border-radius:8px;text-decoration:none}
+</style>
+<header>HOMELAB / 01 &nbsp; + &nbsp; LINUX OPERATIONS</header>
+<h1>Service monitoring</h1>
+<p>This page is served by Nginx. Use Uptime Kuma to check whether another container can reach it over the Compose network.</p>
+<a href="http://127.0.0.1:3001/">Open Uptime Kuma &rarr;</a>
+<section><small>FIRST EXERCISE</small>
+<ol><li>Create your local admin account and add an HTTP monitor for <code>http://web/</code> with a 20-second interval.</li>
+<li>After the first successful check, run <code>sudo docker compose stop web</code> from the lab folder in Ubuntu.</li>
+<li>Watch for the outage in Kuma. Run <code>sudo docker compose start web</code> and record the recovery time.</li></ol></section></html>
