@@ -67,3 +67,19 @@ Run only the components needed for the lesson and observe actual free memory and
 | Linux identity review | NOT_RUN | |
 
 Outcome: PREPARED / awaiting operator evidence. No runtime changes made by this documentation checkpoint. No credentials, identifying screenshots or bulk logs should be committed.
+
+
+## Operator-reported WSL baseline
+
+Observed from the user's terminal screenshot after running the inventory commands:
+
+- Ubuntu 24.04.5 LTS (Noble), distribution name `Ubuntu-24.04`.
+- `x86_64` architecture.
+- WSL reported version 2 from the Windows `wsl --list --verbose` output.
+- Linux memory snapshot: 5.8 GiB total, 5.0 GiB available; 2.0 GiB swap.
+- Root filesystem snapshot: 1007 GiB total, 951 GiB available.
+- Docker CLI path: `/usr/bin/docker`.
+- Docker Compose: `2.40.3+ds1-0ubuntu1~24.04.1`.
+- Docker daemon accessibility, running containers, compose project health and exercise files: **NOT_RUN**.
+
+These are point-in-time values from the user's screenshot, not measurements taken by the agent. No service was started, stopped or modified for this inventory. Next check Docker daemon access with `docker ps`; then locate and inspect the existing monitoring exercise before starting anything.
